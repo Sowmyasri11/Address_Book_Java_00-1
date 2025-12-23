@@ -7,12 +7,41 @@ public class AddressBookMain {
         Scanner sc = new Scanner(System.in);
         AddressBook addressBook = new AddressBook();
 
-        ContactPerson contact = createContactFromConsole(sc);
-        addressBook.addContact(contact);
+        while (true) {
+            System.out.println("1. Add Contact");
+            System.out.println("2. Edit Contact");
+            System.out.println("3. Delete Contact");
+            System.out.println("4. Show All");
+            System.out.println("5. Exit");
+            System.out.print("Enter choice: ");
 
-        System.out.println("All Contacts:");
-        addressBook.showAllContacts();
+            int choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+                case 1:
+                    ContactPerson c = createContactFromConsole(sc);
+                    addressBook.addContact(c);
+                    break;
+                case 2:
+                    System.out.println("Enter first name of contact to edit: ");
+                    String nameToEdit = sc.nextLine();
+                    addressBook.editContact(nameToEdit, sc);
+                    break;
+                case 3:
+                    // UC4 (later)
+                    break;
+                case 4:
+                    addressBook.showAllContacts();
+                    break;
+                case 5:
+                    System.out.println("Exiting...");
+                    return;
+                default:
+                    System.out.println("Invalid choice");
+            }
+        }
     }
+
 
     private static ContactPerson createContactFromConsole(Scanner sc) {
         System.out.println("Enter First Name: ");

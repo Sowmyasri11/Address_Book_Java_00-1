@@ -1,5 +1,6 @@
 package com.addressbook;
 
+import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,4 +21,35 @@ public class AddressBook {
             System.out.println(c);
         }
     }
+    public void editContact(String name, Scanner sc) {
+        for (ContactPerson c : contacts) {
+            if (c.getFirstName().equalsIgnoreCase(name)) {
+                System.out.println("Editing contact: " + c);
+
+                System.out.println("Enter new Address: ");
+                c.setAddress(sc.nextLine());
+
+                System.out.println("Enter new City: ");
+                c.setCity(sc.nextLine());
+
+                System.out.println("Enter new State: ");
+                c.setState(sc.nextLine());
+
+                System.out.println("Enter new Zip: ");
+                c.setZip(sc.nextLine());
+
+                System.out.println("Enter new Phone Number: ");
+                c.setPhoneNumber(sc.nextLine());
+
+                System.out.println("Enter new Email: ");
+                c.setEmail(sc.nextLine());
+
+                System.out.println("Contact updated.");
+                return;
+            }
+        }
+        System.out.println("Contact not found with name: " + name);
+    }
+
+
 }

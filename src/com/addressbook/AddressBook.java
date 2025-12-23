@@ -3,6 +3,7 @@ package com.addressbook;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Iterator;
 
 public class AddressBook {
     private List<ContactPerson> contacts = new ArrayList<ContactPerson>();
@@ -50,6 +51,21 @@ public class AddressBook {
         }
         System.out.println("Contact not found with name: " + name);
     }
+
+
+    public void deleteContact(String name) {
+        Iterator<ContactPerson> it = contacts.iterator();
+        while (it.hasNext()) {
+            ContactPerson c = it.next();
+            if (c.getFirstName().equalsIgnoreCase(name)) {
+                it.remove();
+                System.out.println("Contact deleted.");
+                return;
+            }
+        }
+        System.out.println("Contact not found with name: " + name);
+    }
+
 
 
 }

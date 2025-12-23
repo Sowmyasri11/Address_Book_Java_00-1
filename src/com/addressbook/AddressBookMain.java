@@ -27,9 +27,15 @@ public class AddressBookMain {
                     String nameToEdit = sc.nextLine();
                     addressBook.editContact(nameToEdit, sc);
                     break;
+
                 case 3:
-                    // UC4 (later)
+                    // UC4
+                    System.out.println("Enter first name of contact to delete: ");
+                    String nameToDelete = sc.nextLine();
+                    addressBook.deleteContact(nameToDelete);
                     break;
+
+
                 case 4:
                     addressBook.showAllContacts();
                     break;
